@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Post Product - Al-Khayr Store</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #C5A059;
+            --dark-gold: #A6823E;
+            --deep-black: #1A1A1A;
+            --soft-white: #F9F9F9;
+        }
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--soft-white);
+            color: var(--deep-black);
+            padding: 30px 0;
+        }
+        .card-custom {
+            border: 1px solid #eee;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            background: #fff;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .card-custom .card-header {
+            background-color: var(--deep-black);
+            color: #fff;
+            padding: 20px 25px;
+            border-bottom: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .btn-gold {
+            background-color: var(--primary-gold);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+        .btn-gold:hover {
+            background-color: var(--dark-gold);
+            color: #fff;
+        }
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #555;
+            letter-spacing: 0.5px;
+        }
+        .form-control, .input-group-text {
+            border-radius: 8px;
+            border: 1px solid #e1e1e1;
+            padding: 10px 15px;
+        }
+        .form-control:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 0.2rem rgba(197, 160, 89, 0.25);
+        }
+        .code-output {
+            background-color: #272822;
+            color: #f8f8f2;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 8px;
+            max-height: 450px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            border: 1px solid #111;
+        }
+        .badge-number {
+            background-color: var(--primary-gold);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-right: 8px;
+        }
+        .preview-pane {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            background: #fafafa;
+            min-height: 200px;
+        }
+        .preview-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 8px;
+            border: 1px solid #ddd;
+            display: inline-block;
+        }
+        .input-group-append .btn-danger {
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="font-weight-bold"><span class="text-accent">AL-KHAYR</span> PRODUCT POST GENERATOR</h1>
+            <p class="text-muted">Aplikasi Pembantu Pembuat Konten Postingan Blogger - Kompatibel dengan Template v6 (Slide & Harga Coret)</p>
+            <div style="width: 80px; height: 3px; background-color: var(--primary-gold); margin: 0 auto;"></div>
+        </div>
+
+        <div class="row">
+            <!-- Kolom Form Input -->
+            <div class="col-lg-7">
+                <div class="card card-custom">
+                    <div class="card-header d-flex align-items-center">
+                        <i class="fa-solid fa-pen-to-square mr-2"></i> Input Detail Produk
+                    </div>
+                    <div class="card-body p-4">
+                        
+                        <!-- Section Harga -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label" for="harga_baru"><span class="badge-number">1</span>Harga Promo / Baru</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Rp</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="harga_baru" placeholder="Contoh: 150000" value="150000">
+                                </div>
+                                <small class="text-muted">Masukkan angka murni tanpa titik.</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="harga_coret"><span class="badge-number">2</span>Harga Coret / Asli</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Rp</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="harga_coret" placeholder="Contoh: 200000 (Opsional)" value="200000">
+                                </div>
+                                <small class="text-muted">Biarkan kosong jika tidak ada coret harga.</small>
+                            </div>
+                        </div>
+
+                        <!-- Section Gambar (Max 5) -->
+                        <div class="mb-4">
+                            <label class="form-label d-flex justify-content-between align-items-center">
+                                <span><span class="badge-number">3</span>URL Gambar Produk (Maksimal 5)</span>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-add-img"><i class="fa fa-plus mr-1"></i> Tambah Foto</button>
+                            </label>
+                            <div id="image-inputs-container">
+                                <!-- Default Input Gambar 1 -->
+                                <div class="input-group mb-2 image-input-item">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text img-index-label">1</span>
+                                    </div>
+                                    <input type="text" class="form-control val-image-url" placeholder="Paste URL link foto/gambar produk..." value="https://seller.paidin.id/upload/product/1599371323_4ec59809322a343138d786a085ba070a.jpg">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-danger btn-remove-img" type="button"><i class="fa fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <!-- Gambar 2 -->
+                                <div class="input-group mb-2 image-input-item">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text img-index-label">2</span>
+                                    </div>
+                                    <input type="text" class="form-control val-image-url" placeholder="Paste URL link foto/gambar produk..." value="https://dynamic.zacdn.com/L6cG1uGEYqP4X6Oht2ALDm-FCz4=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/converse-9988-0550402-1.jpg">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-danger btn-remove-img" type="button"><i class="fa fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <small class="text-muted">Gunakan link langsung foto (berakhiran .jpg, .png, dll) dari hosting Blogger, PaidIn, atau CDN lainnya.</small>
+                            <div id="image-previews-container" class="mt-2"></div>
+                        </div>
+
+                        <!-- Section Material/Spesifikasi -->
+                        <div class="mb-4">
+                            <label class="form-label" for="spesifikasi"><span class="badge-number">4</span>Detail Spesifikasi / Deskripsi</label>
+                            <textarea class="form-control" id="spesifikasi" rows="6" placeholder="Masukkan spesifikasi produk, gunakan baris baru untuk setiap poin..."></textarea>
+                            <small class="text-muted">Setiap baris baru (Enter) akan otomatis diterjemahkan sebagai baris baru (&lt;br/&gt;) tanpa poin daftar.</small>
+                        </div>
+
+                        <!-- Section Ukuran -->
+                        <div class="mb-4">
+                            <label class="form-label" for="ukuran_produk"><span class="badge-number">5</span>Daftar Pilihan Ukuran / Size</label>
+                            <textarea class="form-control" id="ukuran_produk" rows="5" placeholder="Masukkan detail ukuran, contoh: S / M / L..."></textarea>
+                            <small class="text-muted">Masukkan detail ukuran yang tersedia pada produk ini.</small>
+                        </div>
+
+                        <!-- Tombol Submit -->
+                        <button type="button" class="btn btn-gold btn-block btn-lg mt-4 shadow-sm" id="btn-generate">
+                            <i class="fa-solid fa-code mr-2"></i> GENERATE HTML CODE
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Output HTML -->
+            <div class="col-lg-5">
+                <div class="card card-custom sticky-top" style="top: 100px; z-index: 100;">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <span><i class="fa-solid fa-square-poll-vertical mr-2"></i> Hasil Generator</span>
+                        <button type="button" class="btn btn-sm btn-light" id="btn-copy"><i class="fa fa-copy mr-1"></i> Copy Code</button>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted small">Salin kode HTML di bawah ini dan tempelkan ke kolom editor postingan Blogger Anda dalam mode tampilan <strong>HTML</strong> (bukan tampilan Menulis).</p>
+                        
+                        <div class="code-output mb-3" id="html-output">Kode HTML postingan Anda akan muncul di sini...</div>
+                        
+                        <div class="alert alert-success d-none" id="alert-copy" style="border-radius: 8px;">
+                            <i class="fa fa-check-circle mr-1"></i> Kode berhasil disalin ke clipboard!
+                        </div>
+
+                        <!-- Info Petunjuk Singkat -->
+                        <div class="p-3 bg-light rounded" style="border-left: 4px solid var(--primary-gold);">
+                            <h6 class="font-weight-bold mb-1" style="font-size: 0.9rem;">Langkah Penerapan di Blogger:</h6>
+                            <ol class="small pl-3 mb-0 text-muted">
+                                <li>Isi data produk secara lengkap di form kiri.</li>
+                                <li>Klik <strong>Generate HTML Code</strong>.</li>
+                                <li>Klik <strong>Copy Code</strong> di panel ini.</li>
+                                <li>Buka Blogger > Buat Postingan Baru > Ubah ke mode <strong>Tampilan HTML</strong> (&lt;&gt;).</li>
+                                <li>Hapus seluruh teks yang ada, lalu paste kode yang telah Anda copy. Terbitkan!</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery & Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Load Default Content Spesifikasi & Ukuran Berdasarkan File Input Produk Detail
+            var defaultSpesifikasi = "MATERIAL CANVAS 12 OS ( LEBIH TEBAL)POXING 24\nSTOBEL (JAHIT DALAM) LEBIH KUAT\nKARET BAWAH TEBAL DAN TIDAK LICIN\nLOGO KULIT BUKAN SABLON LEBIH KEREN\nPAKING UDAH DENGAN BOX CONVERSE\n*GRADE ORI";
+            var defaultUkuran = "38 INSOL 24cm\n39 INSOL 25cm\n40 INSOL 26cm\n41 INSOL 27cm\n42 INSOL 28cm\n43 INSOL 28.5cm";
+            
+            $('#spesifikasi').val(defaultSpesifikasi);
+            $('#ukuran_produk').val(defaultUkuran);
+            
+            renderPreviews();
+
+            // Event Tambah Input Gambar Baru (Maksimal 5)
+            $('#btn-add-img').click(function() {
+                var currentItems = $('.image-input-item').length;
+                if (currentItems >= 5) {
+                    alert('Maksimal pengunggahan gambar dibatasi 5 file foto untuk menjaga performa slide detail.');
+                    return;
+                }
+                
+                var newIndex = currentItems + 1;
+                var htmlInput = `
+                    <div class="input-group mb-2 image-input-item">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text img-index-label">${newIndex}</span>
+                        </div>
+                        <input type="text" class="form-control val-image-url" placeholder="Paste URL link foto/gambar produk...">
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-danger btn-remove-img" type="button"><i class="fa fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+                $('#image-inputs-container').append(htmlInput);
+                reindexImageInputs();
+            });
+
+            // Event Hapus Input Gambar
+            $(document).on('click', '.btn-remove-img', function() {
+                var currentItems = $('.image-input-item').length;
+                if (currentItems <= 1) {
+                    alert('Wajib menyertakan minimal 1 buah foto produk!');
+                    return;
+                }
+                $(this).closest('.image-input-item').remove();
+                reindexImageInputs();
+                renderPreviews();
+            });
+
+            // Event saat isi URL Gambar berubah untuk merender preview visual
+            $(document).on('input change', '.val-image-url', function() {
+                renderPreviews();
+            });
+
+            // Fungsi Penomoran Ulang Input Gambar
+            function reindexImageInputs() {
+                $('.image-input-item').each(function(index) {
+                    $(this).find('.img-index-label').text(index + 1);
+                });
+            }
+
+            // Fungsi Render Preview Gambar Mini
+            function renderPreviews() {
+                var container = $('#image-previews-container');
+                container.empty();
+                
+                $('.val-image-url').each(function() {
+                    var val = $(this).val().trim();
+                    if (val) {
+                        container.append(`<img src="${val}" class="preview-image" onerror="this.src='https://placehold.co/100x100?text=Error'"/>`);
+                    }
+                });
+            }
+
+            // Aksi Generator Code HTML Postingan
+            $('#btn-generate').click(function() {
+                var hargaBaru = parseInt($('#harga_baru').val()) || 0;
+                var hargaCoret = parseInt($('#harga_coret').val()) || 0;
+                
+                // 1. Format Baris Pertama (Logic Parsing Harga Otomatis Tema v6)
+                var priceLine = hargaBaru.toString();
+                if (hargaCoret > 0) {
+                    priceLine = hargaBaru + " ~ " + hargaCoret;
+                }
+                
+                // 2. Format Image Tag (Max 5 Foto)
+                var imgTags = "";
+                $('.val-image-url').each(function() {
+                    var src = $(this).val().trim();
+                    if (src) {
+                        imgTags += `  <img alt="Gambar Produk" src="${src}" style="border-radius: 12px; height: auto; margin-bottom: 20px; max-width: 100%; width: 100%;" />\n`;
+                    }
+                });
+
+                // 3. Format Spesifikasi / Detail Poin (Hanya baris baru, tanpa bullet point)
+                var spesifikasiLines = $('#spesifikasi').val().trim().split('\n');
+                var spesifikasiHTML = '<p style="text-align: left;">\n';
+                var formattedLines = [];
+                spesifikasiLines.forEach(function(line) {
+                    formattedLines.push(line.trim());
+                });
+                spesifikasiHTML += "  " + formattedLines.filter(Boolean).join('<br/>\n  ') + '\n</p>';
+
+                // 4. Format Daftar Ukuran / Size (Tetap dipertahankan dalam format list yang rapi)
+                var ukuranLines = $('#ukuran_produk').val().trim().split('\n');
+                var ukuranHTML = '<p><b>UKURAN / SIZE:</b></p>\n<ul style="text-align: left;">\n';
+                ukuranLines.forEach(function(line) {
+                    var lTrim = line.trim();
+                    if (lTrim) {
+                        ukuranHTML += `  <li>${lTrim}</li>\n`;
+                    }
+                });
+                ukuranHTML += '</ul>';
+
+                // 5. Satukan Menjadi Kode HTML Utuh Siap Pakai
+                var finalHTML = `${priceLine}<br/>\n<br />\n`;
+                finalHTML += `<div class="separator" style="clear: both;">\n${imgTags}</div>\n`;
+                finalHTML += `<p><br /></p>\n`;
+                finalHTML += `${spesifikasiHTML}\n`;
+                finalHTML += `${ukuranHTML}\n`;
+                finalHTML += `<p><br /><br /></p>`;
+
+                // Tampilkan ke Output
+                $('#html-output').text(finalHTML);
+            });
+
+            // Otomatis Generate Pertama Kali Load
+            $('#btn-generate').click();
+
+            // Aksi Salin Kode (Copy to Clipboard)
+            $('#btn-copy').click(function() {
+                var codeText = $('#html-output').text();
+                if (codeText === "Kode HTML postingan Anda akan muncul di sini...") {
+                    alert('Lakukan generate kode HTML terlebih dahulu!');
+                    return;
+                }
+                
+                // Metode salin aman yang kompatibel di dalam iFrame Canvas
+                var dummy = document.createElement("textarea");
+                document.body.appendChild(dummy);
+                dummy.value = codeText;
+                dummy.select();
+                document.execCommand("copy");
+                document.body.removeChild(dummy);
+
+                // Tampilkan Notifikasi Berhasil
+                $('#alert-copy').removeClass('d-none').hide().fadeIn();
+                setTimeout(function() {
+                    $('#alert-copy').fadeOut(function() {
+                        $(this).addClass('d-none');
+                    });
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
